@@ -1,0 +1,32 @@
+﻿> python src/run.py release --candidate release/bundles/v2.yaml --judge-timeout 0.3
+baseline : n=20 (chấm 16, coverage 80.0%) | score 75.0% [cat 93.8%, pri 56.2%, esc 75.0%] | json_valid 100.0% | tool_err 0.0% | p95 1084 ms | cost/item $0.000065
+candidate: n=20 (chấm 16, coverage 80.0%) | score 91.7% [cat 93.8%, pri 87.5%, esc 93.8%] | json_valid 100.0% | tool_err 0.0% | p95 1153 ms | cost/item $0.000091
+
+GATE (gate-v1): INCONCLUSIVE
+  - baseline: judge_coverage=0.8 < min_judge_coverage=0.9
+  - candidate: judge_coverage=0.8 < min_judge_coverage=0.9
+
+=> PAUSED | release rel-323542dbae | candidate v2 | production hiện tại: v1
+   evidence: {'baseline': 'submission/reports/rel-323542dbae-baseline.json', 'candidate': 'submission/reports/rel-323542dbae-candidate.json', 'gate': 'submission/reports/rel-323542dbae-gate.json'}
+> python src/run.py release --candidate release/bundles/v2.yaml
+baseline : n=20 (chấm 20, coverage 100.0%) | score 75.0% [cat 90.0%, pri 60.0%, esc 75.0%] | json_valid 100.0% | tool_err 0.0% | p95 1084 ms | cost/item $0.000065
+candidate: n=20 (chấm 20, coverage 100.0%) | score 91.7% [cat 90.0%, pri 90.0%, esc 95.0%] | json_valid 100.0% | tool_err 0.0% | p95 1153 ms | cost/item $0.000091
+
+GATE (gate-v1): PASS
+  [OK ] json_valid_rate          1.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [OK ] score_drop              -0.1667 <= 0.02
+  [OK ] p95_latency_ratio        1.0631 <= 1.3
+  [OK ] cost_ratio               1.4000 <= 2.0
+
+=> PROMOTED | release rel-1bda0abcfb | candidate v2 | production hiện tại: v2
+   evidence: {'baseline': 'submission/reports/rel-1bda0abcfb-baseline.json', 'candidate': 'submission/reports/rel-1bda0abcfb-candidate.json', 'gate': 'submission/reports/rel-1bda0abcfb-gate.json'}
+> python src/run.py status
+production -> v2 sha256:23e932bc092c6014 (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:23e932bc092c6014 logix-mini release/bundles/v2.yaml | v2: thêm luật phân mức P1/P2/P3 + luật escalate + ví dụ để sửa priority_acc thấp (60%) của v1 <- production
+
+Audit gần nhất:
+  2026-12-12T12:54:04+00:00 rel-323542dbae INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T12:54:15+00:00 rel-1bda0abcfb PASS         promoted           v2 -> production v2
+
