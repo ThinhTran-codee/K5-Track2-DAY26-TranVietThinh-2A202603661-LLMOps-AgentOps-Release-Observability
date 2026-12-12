@@ -18,6 +18,15 @@
       "commit_message": "v2: thêm luật phân mức P1/P2/P3 + luật escalate + ví dụ để sửa priority_acc thấp (60%) của v1",
       "created_at": "2026-12-12T12:54:04+00:00",
       "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:f19992dcd96c6a76",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Giảm chi phí output token theo yêu cầu tài chính",
+      "created_at": "2026-12-12T12:59:32+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
@@ -37,6 +46,20 @@
       "to": 2,
       "at": "2026-12-12T12:54:14+00:00",
       "reason": "promoted rel-1bda0abcfb (gate PASS)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T12:59:41+00:00",
+      "reason": "override-promoted rel-4f68b2e774 (gate FAIL): emergency-promotion-v1 — Sales yeu cau day gap hotfix giam chi phi output token toi nay, chap nhan rui ro tam thoi co giam sat (INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T12:59:49+00:00",
+      "reason": "rollback: Phat hien regression nghiem trong tren production: max_tokens=40 cat cut JSON output (finish_reason=length) (INC-2601)"
     }
   ]
 }

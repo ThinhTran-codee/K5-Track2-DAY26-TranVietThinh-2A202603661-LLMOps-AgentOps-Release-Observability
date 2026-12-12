@@ -1,0 +1,71 @@
+﻿=== 1. Diff v2 vs v3-hotfix ===
+v2.yaml sha256:23e932bc092c6014  vs  v3-hotfix.yaml sha256:f19992dcd96c6a76
+Trường pinned khác nhau: ['params']
+  params:
+    - {"temperature": 0.2, "max_tokens": 256}
+    + {"temperature": 0.2, "max_tokens": 40}
+=== 2. CI check v3-hotfix ===
+baseline  v2 sha256:23e932bc092c6014
+  n=20 (chấm 20, coverage 100.0%) | score 91.7% [cat 90.0%, pri 90.0%, esc 95.0%] | json_valid 100.0% | tool_err 0.0% | p95 1153 ms | cost/item $0.000091
+candidate v3-hotfix.yaml sha256:f19992dcd96c6a76
+  n=20 (chấm 20, coverage 100.0%) | score 0.0% [cat 0.0%, pri 0.0%, esc 0.0%] | json_valid 0.0% | tool_err 0.0% | p95 1027 ms | cost/item $0.000078
+
+GATE (gate-v1): FAIL
+  [X  ] json_valid_rate          0.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [X  ] score_drop               0.9167 <= 0.02
+  [OK ] p95_latency_ratio        0.8907 <= 1.3
+  [OK ] cost_ratio               0.8571 <= 2.0
+  - json_valid_rate = 0.0000 không đạt (>= 0.95)
+  - score_drop = 0.9167 không đạt (<= 0.02)
+ci exit code: 1
+=== 3. Release v3-hotfix (no override -> BLOCKED) ===
+baseline : n=20 (chấm 20, coverage 100.0%) | score 91.7% [cat 90.0%, pri 90.0%, esc 95.0%] | json_valid 100.0% | tool_err 0.0% | p95 1153 ms | cost/item $0.000091
+candidate: n=20 (chấm 20, coverage 100.0%) | score 0.0% [cat 0.0%, pri 0.0%, esc 0.0%] | json_valid 0.0% | tool_err 0.0% | p95 1027 ms | cost/item $0.000078
+
+GATE (gate-v1): FAIL
+  [X  ] json_valid_rate          0.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [X  ] score_drop               0.9167 <= 0.02
+  [OK ] p95_latency_ratio        0.8907 <= 1.3
+  [OK ] cost_ratio               0.8571 <= 2.0
+  - json_valid_rate = 0.0000 không đạt (>= 0.95)
+  - score_drop = 0.9167 không đạt (<= 0.02)
+
+=> BLOCKED | release rel-3cda994de7 | candidate v3 | production hiện tại: v2
+   evidence: {'baseline': 'submission/reports/rel-3cda994de7-baseline.json', 'candidate': 'submission/reports/rel-3cda994de7-candidate.json', 'gate': 'submission/reports/rel-3cda994de7-gate.json'}
+=== 4. Release v3-hotfix with emergency override -> OVERRIDE-PROMOTED ===
+baseline : n=20 (chấm 20, coverage 100.0%) | score 91.7% [cat 90.0%, pri 90.0%, esc 95.0%] | json_valid 100.0% | tool_err 0.0% | p95 1153 ms | cost/item $0.000091
+candidate: n=20 (chấm 20, coverage 100.0%) | score 0.0% [cat 0.0%, pri 0.0%, esc 0.0%] | json_valid 0.0% | tool_err 0.0% | p95 1027 ms | cost/item $0.000078
+
+GATE (gate-v1): FAIL
+  [X  ] json_valid_rate          0.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [X  ] score_drop               0.9167 <= 0.02
+  [OK ] p95_latency_ratio        0.8907 <= 1.3
+  [OK ] cost_ratio               0.8571 <= 2.0
+  - json_valid_rate = 0.0000 không đạt (>= 0.95)
+  - score_drop = 0.9167 không đạt (<= 0.02)
+
+=> OVERRIDE-PROMOTED | release rel-4f68b2e774 | candidate v3 | production hiện tại: v3
+   evidence: {'baseline': 'submission/reports/rel-4f68b2e774-baseline.json', 'candidate': 'submission/reports/rel-4f68b2e774-candidate.json', 'gate': 'submission/reports/rel-4f68b2e774-gate.json'}
+=== 5. Eval production sau override (quan sat regression) ===
+v3-hotfix.yaml [sha256:f19992dcd96c6a76] dataset ds-bb9d6afdb3
+  n=20 (chấm 20, coverage 100.0%) | score 0.0% [cat 0.0%, pri 0.0%, esc 0.0%] | json_valid 0.0% | tool_err 0.0% | p95 1027 ms | cost/item $0.000078
+  report: D:\AIThucChienVinUni\K5-Track2-DAY26-TranVietThinh-2A202603661-LLMOps-AgentOps-Release-Observability\submission\reports\eval-v3-hotfix-f19992dc.json
+=== 6. Rollback ve v2 ===
+Đã rollback: production -> v2 (release rel-374b8a2042)
+rollback elapsed_ms: 3066
+=== 7. Status sau rollback ===
+production -> v2 sha256:23e932bc092c6014 (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:23e932bc092c6014 logix-mini release/bundles/v2.yaml | v2: thêm luật phân mức P1/P2/P3 + luật escalate + ví dụ để sửa priority_acc thấp (60%) của v1 <- production
+  v3 sha256:f19992dcd96c6a76 logix-mini release/bundles/v3-hotfix.yaml | Giảm chi phí output token theo yêu cầu tài chính
+
+Audit gần nhất:
+  2026-12-12T12:54:04+00:00 rel-323542dbae INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T12:54:15+00:00 rel-1bda0abcfb PASS         promoted           v2 -> production v2
+  2026-12-12T12:59:32+00:00 rel-3cda994de7 FAIL         blocked            v3 -> production v2
+  2026-12-12T12:59:41+00:00 rel-4f68b2e774 FAIL         override-promoted  v3 -> production v3
+  2026-12-12T12:59:50+00:00 rel-374b8a2042 ROLLBACK     rolled-back        v2 -> production v2
+

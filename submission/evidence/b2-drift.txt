@@ -1,0 +1,13 @@
+﻿=== 1. Drift PSI (main vs peak) ===
+category      của bạn   cao điểm
+  giao_tre       40.0%    57.5%
+  hang_hong      35.0%     5.0%
+  sai_dia_chi    20.0%    17.5%
+  hoan_tien       0.0%    10.0%
+  khac            5.0%    10.0%
+PSI = 1.3754 -> drift
+=== 2. Eval production (v2) tren dataset peak ===
+v2.yaml [sha256:23e932bc092c6014] dataset ds-ec88da8b92
+  n=20 (chấm 20, coverage 100.0%) | score 86.7% [cat 85.0%, pri 90.0%, esc 85.0%] | json_valid 90.0% | tool_err 0.0% | p95 1149 ms | cost/item $0.000090
+  report: submission\reports\eval-v2-peak-23e932bc.json
+
