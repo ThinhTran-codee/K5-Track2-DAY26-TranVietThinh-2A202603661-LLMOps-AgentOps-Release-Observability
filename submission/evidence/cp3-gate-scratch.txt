@@ -1,0 +1,21 @@
+﻿> python src/run.py eval --bundle scratch/v1-temp.yaml
+v1-temp.yaml [sha256:6def21dee4a79b1e] dataset ds-bb9d6afdb3
+  n=20 (chấm 20, coverage 100.0%) | score 70.0% [cat 85.0%, pri 50.0%, esc 75.0%] | json_valid 100.0% | tool_err 0.0% | p95 1084 ms | cost/item $0.000065
+  report: D:\AIThucChienVinUni\K5-Track2-DAY26-TranVietThinh-2A202603661-LLMOps-AgentOps-Release-Observability\submission\reports\eval-v1-temp-6def21de.json
+> python src/run.py diff --a release/bundles/v1.yaml --b scratch/v1-temp.yaml
+v1.yaml sha256:417e8368e80dc27a  vs  v1-temp.yaml sha256:6def21dee4a79b1e
+Trường pinned khác nhau: ['params']
+  params:
+    - {"temperature": 0.2, "max_tokens": 256}
+    + {"temperature": 0.7, "max_tokens": 256}
+> python src/run.py gate --baseline submission/reports/eval-v1-417e8368.json --candidate submission/reports/eval-v1-temp-6def21de.json --out submission/reports/gate-cp3-scratch-temp.json
+
+GATE (gate-v1): FAIL
+  [OK ] json_valid_rate          1.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [X  ] score_drop               0.0500 <= 0.02
+  [OK ] p95_latency_ratio        1.0000 <= 1.3
+  [OK ] cost_ratio               1.0000 <= 2.0
+  - score_drop = 0.0500 không đạt (<= 0.02)
+exit code: 1
+

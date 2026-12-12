@@ -1,0 +1,11 @@
+﻿### Thử sửa v1.yaml (temperature 0.2 -> 0.25) rồi chạy eval --label production
+python.exe : File release/bundles/v1.yaml đã bị sửa sau khi đăng ký: digest sha256:b9d040fae771cd5d khác 
+sha256:417e8368e80dc27a trong registry. Version là bất biến — hoàn tác thay đổi và tạo bundle mới.
+At line:5 char:251
++ ... -NoNewline; & $py src/run.py eval --label production --no-trace; "exi ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (File release/bu...tạo bundle mới.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+exit code: 1
+
